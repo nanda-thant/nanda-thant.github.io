@@ -47,7 +47,14 @@ html:not([data-ui]) .ui:not([data-l="en"]) { display: none; }
 .langs button { border: 0; background: none; color: var(--ink2); padding: 4px 10px; font: 12px var(--gothic); min-height: 32px; cursor: pointer; }
 .langs button[lang="my"] { font-family: var(--padauk); }
 .langs button[aria-pressed="true"] { background: var(--ai-container); color: var(--ink); font-weight: 700; }
-@media (max-width: 560px) { .nav { order: 3; flex-basis: 100%; overflow-x: auto; padding-bottom: 8px; } }
+.nav a { white-space: nowrap; }
+@media (max-width: 560px) {
+  .top { position: static; }
+  .top-in { padding-top: 8px; gap: 8px 16px; }
+  .langs { margin-left: auto; }
+  .nav { order: 3; flex: none; width: 100%; align-items: center; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; }
+  .nav::-webkit-scrollbar { display: none; }
+}
 
 /* Buttons and chips */
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px;
@@ -125,3 +132,36 @@ u { text-decoration-color: var(--ai); text-decoration-thickness: 2px; text-under
 .cta { margin: 48px 0 24px; padding: 24px; border-radius: 8px; background: var(--ai-container); }
 .cta h2 { margin: 0 0 8px; color: var(--ink); }
 .foot { margin-top: 48px; padding: 24px 0 40px; background: var(--surface); border-top: 1px solid var(--line); font-size: 14px; color: var(--ink2); }
+
+/* Guides: emails (/email/) and résumé (/resume/) */
+[hidden] { display: none !important; }
+.lead { font-size: 18px; }
+.links { padding-left: 20px; }
+.links li { padding: 4px 0; }
+.fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.fields label { display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; color: var(--ink2); }
+.fields input { min-height: 48px; padding: 0 12px; border: 1px solid var(--outline); border-radius: 4px; background: var(--paper); color: var(--ink); font: 16px var(--gothic); }
+.fields input:focus { outline: 2px solid var(--ai); }
+.msg { white-space: pre-wrap; background: var(--surface); border-radius: 8px; padding: 16px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.msg-label { font-size: 14px; color: var(--ink2); margin: 8px 0 4px; }
+.msg.meaning { background: none; border: 1px solid var(--line); color: var(--ink2); }
+.blank { background: var(--ai-container); border-radius: 4px; padding: 0 2px; }
+.blank.done { background: none; padding: 0; }
+button.btn { border: 0; font: 700 16px var(--gothic); cursor: pointer; }
+button.small-btn { font-size: 14px; padding: 0 20px; flex: none; }
+.guide { display: none; }
+html[data-ui="my"] .guide[data-g="my"], html:not([data-ui="my"]) .guide[data-g="en"] { display: block; }
+.guide h2 { font-size: 20px; color: var(--ink); margin-top: 48px; }
+.guide h3 { margin-top: 24px; }
+.guide [lang="ja"] { font-family: var(--gothic); }
+.guide table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+.guide th { font-size: 14px; color: var(--ink2); }
+.guide .cta h2 { font-size: 16px; margin: 0 0 8px; }
+.tip { background: var(--ai-container); border-radius: 8px; padding: 12px 16px; }
+.sample { display: block; width: 100%; max-width: 520px; height: auto; margin: 8px auto; border: 1px solid var(--line); background: #fff; }
+.copies { list-style: none; padding: 0; margin: 0; }
+.copies li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.copies p { margin: 0; }
+@media (min-width: 561px) { h2[id] { scroll-margin-top: 72px; } }
+.msg + .copy { margin-bottom: 16px; }
